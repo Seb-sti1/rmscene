@@ -148,6 +148,7 @@ class Line(SceneItem):
 class ParagraphStyle(enum.IntEnum):
     """
     Text paragraph style.
+    BULLET2, CHECKBOX2, CHECKBOX_CHECKED2, LIST2 are list items nested at least one level deep.
     """
 
     BASIC = 0
@@ -158,6 +159,10 @@ class ParagraphStyle(enum.IntEnum):
     BULLET2 = 5
     CHECKBOX = 6
     CHECKBOX_CHECKED = 7
+    CHECKBOX2 = 8
+    CHECKBOX_CHECKED2 = 9
+    LIST = 10
+    LIST2 = 11
 
 
 END_MARKER = CrdtId(0, 0)

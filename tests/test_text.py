@@ -66,7 +66,7 @@ def doc_from_items(items):
         styles={},
         pos_x=-468.0,
         pos_y=234.0,
-        width=936.0,
+        width_legacy=936.0,
     )
     doc = TextDocument.from_scene_item(root_text)
     return doc

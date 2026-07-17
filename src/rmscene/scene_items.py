@@ -192,6 +192,7 @@ class Text(SceneItem):
     pos_x: float
     pos_y: float
     width: float
+    width_legacy: float
 
 
 ## Glyph range

@@ -227,7 +227,7 @@ def test_text_and_strokes():
                 styles={},
                 pos_x=-468.0,
                 pos_y=234.0,
-                width=936.0,
+                width_legacy=936.0,
             )
         ),
         TreeNodeBlock(

@@ -827,23 +827,34 @@ class RootTextBlock(Block):
                         text_format_from_stream(stream) for _ in range(num_subblocks)
                     )
 
-        # Last section
+        # position section
         with stream.read_subblock(3):
-            # "pos_x" and "pos_y" from ddvk? Gives negative number -- possibly could
-            # be bounding box?
+            # position of the top-left corner of the text block (top center is x=0, y=0)
             pos_x = stream.data.read_float64()
             pos_y = stream.data.read_float64()
 
-        # "width" from ddvk
-        width = stream.read_float(4)
+        # text_width_legacy
+        text_width_legacy = stream.read_float(4)
+
+        # settings section
+        if stream.bytes_remaining_in_block() > 0 and stream.has_subblock(5):
+            with stream.read_subblock(5):
+                # text width section
+                with stream.read_subblock(1):
+                    _timestamp = stream.read_id(1) # unused
+                    text_width = stream.read_float(2)
+        else:
+            text_width = text_width_legacy
 
         value = si.Text(
             items=CrdtSequence(text_items),
             styles=text_formats,
             pos_x=pos_x,
             pos_y=pos_y,
-            width=width,
+            width=text_width,
+            width_legacy=text_width_legacy,
         )
+
         return RootTextBlock(block_id, value)
 
     def to_stream(self, writer: TaggedBlockWriter):
@@ -874,7 +885,9 @@ class RootTextBlock(Block):
             writer.data.write_float64(self.value.pos_y)
 
         # "width" from ddvk
-        writer.write_float(4, self.value.width)
+        writer.write_float(4, self.value.width_legacy)
+
+        # TODO write new optional field
 
 
 ## Functions to read and write streams of blocks
@@ -1028,7 +1041,7 @@ def simple_text_document(text: str, author_uuid=None) -> Iterator[Block]:
             },
             pos_x=-468.0,
             pos_y=234.0,
-            width=936.0,
+            width_legacy=936.0,
         ),
     )
 

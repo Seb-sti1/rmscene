@@ -132,7 +132,7 @@ def test_normal_ab():
                 },
                 pos_x=-468.0,
                 pos_y=234.0,
-                width=936.0,
+                width_legacy=936.0,
             ),
         ),
         TreeNodeBlock(
@@ -207,7 +207,7 @@ def test_read_glyph_range():
                 },
                 pos_x=-468.0,
                 pos_y=234.0,
-                width=936.0,
+                width_legacy=936.0,
             ),
         ),
         TreeNodeBlock(

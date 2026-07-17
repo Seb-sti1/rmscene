@@ -756,6 +756,15 @@ def text_format_from_stream(
         c = stream.data.read_uint8()
         assert c == 17
         format_code = stream.data.read_uint8()
+        # TODO use base_style, style_properties
+        base_style = None
+        style_properties = None
+        if stream.bytes_remaining_in_block() >= 2:
+            assert stream.data.read_uint8() == 0x21
+            base_style = stream.data.read_uint8()
+        if stream.bytes_remaining_in_block() >= 5:
+            assert stream.data.read_uint8() == 0x34
+            style_properties = stream.data.read_uint32()
         try:
             format_type = si.ParagraphStyle(format_code)
         except ValueError:
@@ -782,6 +791,7 @@ def text_format_to_stream(
         c = 17
         writer.data.write_uint8(c)
         writer.data.write_uint8(format_type)
+        # TODO write new optional field
 
 
 @dataclass
